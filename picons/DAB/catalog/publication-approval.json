@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "approved_master_v9": true,
+  "owner_confirmation": "potom zober prilozene logo a sprav z neho nove picony podla nasho standardu, kvality, farieb a prirad ich stanici ASA DE vo vsetkych balikoch v 23.5e; a nacvo cakas ?",
+  "approved_on": "2026-10-27",
+  "scope": "Publish the existing approved DAB set plus two ASA DE references: 52 labels, 82 references, three backgrounds. All 80 pre-existing PNGs per style remain byte-identical.",
+  "artwork_manifest_sha256": "c49a6cf277932e98b556c5ab3df91c5aa5422779353ccde631a613322941bdf4",
+  "asset_commit": "b9436b30af0efeb0823ee451943d160c32c53f44",
+  "receiver_tested": false,
+  "notes": "Owner supplied ASA logo and explicitly authorized creation and GitHub publication. Official matching SVG is used without redesign. ASA DE is now included. No new runtime IPK. Physical receiver testing remains separate. Owner correction restricts native ASA inclusion to complete 23.5E; provider/other full satellite packages are excluded. The standalone DAB catalog and its two exact ASA references remain approved."
+}

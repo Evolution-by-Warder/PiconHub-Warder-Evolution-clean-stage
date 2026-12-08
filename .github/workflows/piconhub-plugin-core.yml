@@ -1,0 +1,103 @@
+name: PiconHub plugin core
+
+on:
+  push:
+    branches: [plugin/futuristic-rebuild]
+    paths: [plugin/src/**, plugin/tests/**, plugin/tools/**, .github/workflows/piconhub-plugin-core.yml]
+  pull_request:
+    paths: [plugin/src/**, plugin/tests/**, plugin/tools/**, .github/workflows/piconhub-plugin-core.yml]
+
+  workflow_dispatch:
+    inputs:
+      warder_software_approval:
+        description: Owner approval of exact base, head and software SHA-256
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  scope:
+    uses: ./.github/workflows/sat-change-scope.yml
+  core:
+    needs: scope
+    if: needs.scope.outputs.data_only != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            plugin
+            picons/DAB
+            reports/sat-manager
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test package selection and download integrity
+        env:
+          PYTHONPATH: plugin/src
+        run: python3 -m unittest discover -s plugin/tests -v
+
+  package:
+    needs: core
+    if: github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && inputs.warder_software_approval != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the exact approved installed software changes
+        run: python3 plugin/tools/warder_ipk_policy.py --product PiconHub
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build approved IPK
+        run: python3 plugin/tools/build_ipk.py --output plugin/build --revision "$GITHUB_SHA"
+      - name: Check the real archive after the approved build
+        run: |
+          set -euo pipefail
+          for package in plugin/build/*.ipk; do
+            test "$(ar t "$package" | paste -sd ' ' -)" = "debian-binary control.tar.gz data.tar.gz"
+          done
+      - name: Preserve development package
+        uses: actions/upload-artifact@v4
+        with:
+          name: PiconHub-Warder-Evolution-development
+          path: |
+            plugin/build/*.ipk
+            plugin/build/*.sha256
+          retention-days: 90
+
+  publish:
+    needs: package
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/plugin/futuristic-rebuild' && needs.package.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: piconhub-plugin-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: plugin
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: PiconHub-Warder-Evolution-development
+          path: plugin/build
+      - name: Publish verified numbered plugin release and update feed
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(cat plugin/src/Plugins/Extensions/WarderPiconHub/version.txt)
+          PUBLISHED=$(python3 -c 'import json; print((json.load(open("plugin/update/stable.json")).get("release") or {}).get("version", ""))')
+          if [ "$VERSION" = "$PUBLISHED" ]; then
+            echo 'Current version is already published; a packaging-tool change does not replace its immutable IPK.'
+            exit 0
+          fi
+          python3 plugin/tools/publish_plugin_release.py --output plugin/build --revision "$GITHUB_SHA"

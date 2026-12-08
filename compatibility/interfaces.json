@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "project": "PiconHub",
+  "reviewed_upstream": "26544b4af938b462c251135810e229e897689bc2",
+  "baseline_upstream": "13e055d3e172679c4c3fb16da1b0462d0bd8b660",
+  "modules": {
+    "Components.ActionMap": [
+      "ActionMap"
+    ],
+    "Components.ConfigList": [
+      "ConfigList",
+      "ConfigListScreen"
+    ],
+    "Components.GUIComponent": [
+      "GUIComponent"
+    ],
+    "Components.Label": [
+      "Label"
+    ],
+    "Components.Language": [
+      "language"
+    ],
+    "Components.MenuList": [
+      "MenuList"
+    ],
+    "Components.MultiContent": [
+      "MultiContentEntryPixmapAlphaBlend",
+      "MultiContentEntryText"
+    ],
+    "Components.Pixmap": [
+      "Pixmap"
+    ],
+    "Components.ProgressBar": [
+      "ProgressBar"
+    ],
+    "Components.ScrollLabel": [
+      "ScrollLabel"
+    ],
+    "Components.Sources.StaticText": [
+      "StaticText"
+    ],
+    "Components.SystemInfo": [
+      "SystemInfo"
+    ],
+    "Components.config": [
+      "ConfigNothing",
+      "ConfigSelection",
+      "ConfigSelectionNumber",
+      "ConfigSubList",
+      "ConfigSubsection",
+      "ConfigText",
+      "ConfigYesNo",
+      "KEY_OK",
+      "NoSave",
+      "config",
+      "configfile",
+      "getConfigListEntry"
+    ],
+    "Screens.InputBox": [
+      "InputBox"
+    ],
+    "Screens.MessageBox": [
+      "MessageBox"
+    ],
+    "Screens.Screen": [
+      "Screen"
+    ],
+    "Screens.Standby": [
+      "TryQuitMainloop",
+      "inStandby"
+    ],
+    "Tools.LoadPixmap": [
+      "LoadPixmap"
+    ]
+  },
+  "contracts": [
+    {
+      "module": "Components.ActionMap",
+      "class": "ActionMap",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, contexts=None, actions=None, prio=0, parentScreen=None"
+    },
+    {
+      "module": "Components.ConfigList",
+      "class": "ConfigList",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, list, session=None"
+    },
+    {
+      "module": "Components.ConfigList",
+      "class": "ConfigListScreen",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, list, session=None, on_change=None, fullUI=False, allowDefault=False"
+    },
+    {
+      "module": "Components.GUIComponent",
+      "class": "GUIComponent",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.Label",
+      "class": "Label",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, text=''"
+    },
+    {
+      "module": "Components.MenuList",
+      "class": "MenuList",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, menuList, enableWrapAround=None, content=eListboxPythonStringContent"
+    },
+    {
+      "module": "Components.Pixmap",
+      "class": "Pixmap",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.ProgressBar",
+      "class": "ProgressBar",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.ScrollLabel",
+      "class": "ScrollLabel",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, text=''"
+    },
+    {
+      "module": "Components.Sources.StaticText",
+      "class": "StaticText",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, text='', filter=lambda x: x"
+    },
+    {
+      "module": "Components.config",
+      "class": "ConfigYesNo",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, default=False, graphic=True"
+    },
+    {
+      "module": "Components.config",
+      "class": "ConfigSelection",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, choices, default=None"
+    },
+    {
+      "module": "Components.config",
+      "class": "ConfigNothing",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.config",
+      "class": "ConfigSelectionNumber",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, min, max, stepwidth, default=None, wraparound=False, units=None"
+    },
+    {
+      "module": "Components.config",
+      "class": "ConfigText",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, default='', fixed_size=True, visible_width=False"
+    },
+    {
+      "module": "Components.config",
+      "class": "ConfigSubList",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.config",
+      "class": "ConfigSubsection",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Screens.InputBox",
+      "class": "InputBox",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, session, title='', windowTitle=_('Input'), useableChars=None, **kwargs"
+    },
+    {
+      "module": "Screens.MessageBox",
+      "class": "MessageBox",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, session, text, type=TYPE_YESNO, timeout=-1, list=None, default=True, closeOnAnyKey=False, enableInput=True, msgBoxID=None, typeIcon=None, timeoutDefault=None, windowTitle=None, skinName=None, close_on_any_key=False, enable_input=True, timeout_default=None, title=None, picon=None, skin_name=None, simple=None"
+    },
+    {
+      "module": "Screens.Screen",
+      "class": "Screen",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, session, parent=None, mandatoryWidgets=None, enableHelp=False"
+    },
+    {
+      "module": "Screens.Standby",
+      "class": "TryQuitMainloop",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, session, retvalue=QUIT_SHUTDOWN, timeout=-1, default_yes=True"
+    },
+    {
+      "module": "Screens.Screen",
+      "class": "Screen",
+      "kind": "signature",
+      "method": "setTitle",
+      "expected": "self, title, showPath=True"
+    },
+    {
+      "module": "Screens.Screen",
+      "class": "Screen",
+      "kind": "signature",
+      "method": "close",
+      "expected": "self, *retVal"
+    },
+    {
+      "module": "Components.ConfigList",
+      "class": "ConfigListScreen",
+      "kind": "signature",
+      "method": "keySave",
+      "expected": "self"
+    },
+    {
+      "module": "Components.ConfigList",
+      "class": "ConfigListScreen",
+      "kind": "signature",
+      "method": "keyCancel",
+      "expected": "self"
+    }
+  ],
+  "limitations": [
+    "Source contracts and mocked receiver APIs; not a hardware receiver test.",
+    "Guarded legacy ScreenAnimations and codec_data are optional; current VideoCodec is required by the FullHDGlass current-image guard.",
+    "Own bundled modules and native C++ APIs are covered by the recorded audit and runtime tests, not Python export discovery."
+  ]
+}

@@ -1,0 +1,66 @@
+name: Verify OpenATV interfaces
+on:
+  workflow_call:
+  schedule:
+    - cron: '35 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, plugin/futuristic-rebuild]
+    paths: [compatibility/**, plugin/src/**/*.py, .github/workflows/verify-openatv-compatibility.yml]
+  pull_request:
+    paths: [compatibility/**, plugin/src/**/*.py, .github/workflows/verify-openatv-compatibility.yml]
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    name: OpenATV ${{ matrix.upstream_ref }}
+    strategy:
+      fail-fast: false
+      matrix:
+        upstream_ref: ["8.0", 8.0-next, master]
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            compatibility
+            plugin/src
+      - uses: actions/checkout@v4
+        with:
+          repository: openatv/enigma2
+          ref: ${{ matrix.upstream_ref }}
+          path: upstream/enigma2
+          sparse-checkout: lib/python
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Check current official image interfaces without receiver diagnostics
+        run: |
+          python compatibility/check-openatv-interfaces.py --manifest compatibility/interfaces.json --ref "${{ matrix.upstream_ref }}" --upstream upstream/enigma2/lib/python
+          python compatibility/test-skin-binding-audit.py -v
+          python compatibility/audit-openatv-skin-bindings.py --upstream upstream/enigma2/lib/python --plugin-root plugin/src
+
+  generated-layouts:
+    runs-on: ubuntu-24.04
+    name: Generated layouts / Python ${{ matrix.python }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.14"]
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: plugin/src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            plugin
+            picons/DAB
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check generated layouts, controller transitions and existing plugin behavior
+        run: python -m unittest discover -s plugin/tests -q

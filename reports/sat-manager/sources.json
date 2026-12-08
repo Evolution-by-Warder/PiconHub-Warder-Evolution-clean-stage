@@ -1,0 +1,379 @@
+{
+  "schema": 1,
+  "manager": "Warder SAT Picon Manager",
+  "as_of": "2026-12-07",
+  "period": "one existing SAT manager, every Thursday 08:00 Europe/Bratislava",
+  "policy": {
+    "mode": "read_only_source_watch_with_separate_reviewed_acquisition",
+    "archive_first": "Exclude existing archived_nonprogram_references 75 before any candidate processing",
+    "no_separate_schedule": true,
+    "no_automatic_external_artwork_import": true,
+    "no_ipk_download": true,
+    "no_overwrite_owner_artwork": true,
+    "changed_sources_only": true,
+    "source_origin_deduplication": true,
+    "one_report_per_cycle": true,
+    "authoritative_production": "FullHDGlass/assets/warder/downloads/picons/channels/manifest.json",
+    "conditions_for_production": "Exact position/provider/Enigma2 reference, current broadcaster identity, approved graphics + all nine variants, independent QC and production publication safeguards.",
+    "coverage_contract": {
+      "PASS": "Actual contents opened and evaluated in the declared scope, with evidence bound to the reviewed revision.",
+      "SKIP": "Content demonstrably unchanged after a complete prior review of the same scope.",
+      "BLOCKED": "Content or required bytes unavailable or not authorized. Preserve checkpoint and mark cycle incomplete.",
+      "REVIEW": "Evidence inspected but ambiguous or coverage not established. Do not advance on metadata alone."
+    },
+    "linuxsat_public_attachment_scope": "Public relevant SAT topics and attachments of all authors via the existing manager native Cloud Browser as guest. RSS is discovery only. No account, Secrets, CAPTCHA bypass, protected material or GitHub Actions acquisition. Per-file provenance, integrity, exact identity and distribution rights are separate checks.",
+    "artwork_preference": [
+      "approved Warder artwork",
+      "current official broadcaster original",
+      "verified permissible supplemental original"
+    ],
+    "supplemental_monitoring": "Recurring technical, regional, community and news sources need a current content receipt. Targeted artwork databases are only included when queried for a named candidate. A planned event is never an active reference. FlySat is excluded.",
+    "adaptive_scan": "One shared policy per source and host. Conditional discovery is not content proof. Persist deferred work in source-watch-state.json on the existing manager run."
+  },
+  "sources": [
+    {
+      "id": "openatv-oealliance-picon-feed",
+      "name": "OpenATV / OE-Alliance picon feed",
+      "repo": "oe-alliance/picons-feed",
+      "branch": "gh-pages",
+      "kind": "package-index",
+      "role": "distribution-metadata",
+      "source_group": "picons-upstream",
+      "include_paths": [
+        "Packages"
+      ],
+      "url": "https://github.com/oe-alliance/picons-feed/tree/gh-pages",
+      "notes": "Current OpenATV/OE-Alliance picon IPK package index. Read Packages only; do not download or install IPK. Largely mirrors picons/picons; deduplicate origin."
+    },
+    {
+      "id": "picons-source",
+      "name": "Picons Project SRP / source logos",
+      "repo": "picons/picons",
+      "branch": "master",
+      "kind": "git",
+      "role": "srvref-and-artwork-review",
+      "source_group": "picons-upstream",
+      "include_paths": [
+        "build-source/",
+        "build-input/",
+        "resources/"
+      ],
+      "url": "https://github.com/picons/picons",
+      "notes": "Actively maintained SRP picons and original logos. GPL-3.0; source comparison and license review only."
+    },
+    {
+      "id": "picons-channellists",
+      "name": "Picons Project channel lists",
+      "repo": "picons/channellists",
+      "branch": "master",
+      "kind": "git",
+      "role": "service-reference-evidence",
+      "source_group": "picons-upstream",
+      "include_paths": [
+        "13e.19e.23e.28e/",
+        "ziggo/"
+      ],
+      "url": "https://github.com/picons/channellists",
+      "notes": "Service-reference metadata for picons/picons; not an independent source of artwork."
+    },
+    {
+      "id": "jungla-movistar",
+      "name": "Jungla Team Movistar+ Enigma2",
+      "repo": "jungla-team/Picon-enigma2-Movistar",
+      "branch": "main",
+      "kind": "git",
+      "role": "provider-srp-artwork-review",
+      "source_group": "movistar-es",
+      "include_paths": [
+        "jungle-picon-Movistar-Transparente/",
+        "jungle-picon-Movistar-color-3d/",
+        "jungle-picon-Movistar-color/",
+        "jungle-picon-Movistar-lunar/"
+      ],
+      "url": "https://github.com/jungla-team/Picon-enigma2-Movistar",
+      "notes": "Current Movistar+ Enigma2 PNG collection. Source license GPL-3.0; never copy derived styles over Warder originals."
+    },
+    {
+      "id": "marhycz-czsk",
+      "name": "MarhyCZ TV picons CZ/SK",
+      "repo": "MarhyCZ/picons",
+      "branch": "master",
+      "kind": "git",
+      "role": "czsk-artwork-review",
+      "source_group": "czsk-logos",
+      "include_paths": [
+        "source/",
+        "640/",
+        "1024/"
+      ],
+      "url": "https://github.com/MarhyCZ/picons",
+      "notes": "CZ/SK logo identities; mostly tiles/SVG and not Enigma2 service references. Quality source only; no automatic production."
+    },
+    {
+      "id": "mdobes-czsk",
+      "name": "Dobes TV picons CZ/SK",
+      "repo": "mdobes/tvpicons",
+      "branch": "main",
+      "kind": "git",
+      "role": "czsk-artwork-review",
+      "source_group": "czsk-logos",
+      "include_paths": [
+        "src/"
+      ],
+      "url": "https://github.com/mdobes/tvpicons",
+      "notes": "CZ/SK SVG and 1:1 web/IPTV tiles (NOT Enigma2 SRP). Artwork identity only, deduplicate against MarhyCZ."
+    },
+    {
+      "id": "mplus-spain",
+      "name": "Pelajustrana Movistar+ Spain Enigma2",
+      "repo": "pelajustrana/Enigma2-Picons-Mplus-Spain",
+      "branch": "master",
+      "kind": "git",
+      "role": "secondary-provider-artwork-review",
+      "source_group": "movistar-es",
+      "include_paths": [
+        "picons/"
+      ],
+      "url": "https://github.com/pelajustrana/Enigma2-Picons-Mplus-Spain",
+      "notes": "Secondary Spanish Movistar+ source; last push May 2026. Only independent new evidence; Jungla Team is more recent."
+    },
+    {
+      "id": "satdigitalne-sat-picons",
+      "name": "SatDigitalne.cz / 005jon SAT picons",
+      "url": "https://feed.satdigitalne.cz/picon/",
+      "kind": "http-index",
+      "role": "provider-srp-artwork-review",
+      "source_group": "satdigitalne-005jon",
+      "include_paths": [
+        "srp.*.tar.xz"
+      ],
+      "notes": "HTML catalogue last inspected 2026-11-23. SRP .tar.xz Enigma2 picons: CanalPlus, AntikSAT, FreeSAT, DigiSK/TellyCZ, multi 13/16/19/23/28E, Ciefp Motor 75E-34W, Hotbird 13E, Astra 19.2E, Eutelsat 16E, Turksat 42E. The scan adapter tracks canonical variants using listing, bounded metadata and pinned hashes where required. No .ipk, .deb, .7z or automatic logo imports. Exclude DVB-T/ArchivCZSK SNP from SAT work. Own artwork licence not stated on page: verify rights and exact service before any future production. The watcher does not unpack archives. The manager may separately review the relevant public archive contents as bounded inspection with pinned SHA-256 and no artwork import.",
+      "collection_priorities": [
+        "CanalPlus",
+        "AntikSAT",
+        "FreeSAT",
+        "DigiSK_TellyCz",
+        "Multi_13-16-19-23-28E",
+        "ciefp_75E-34W",
+        "Hotbird_13e",
+        "Astra_19_2e",
+        "Eutelsat_16e",
+        "Turksat_42e"
+      ]
+    },
+    {
+      "id": "gioppygio-sat-snp",
+      "name": "GioppyGio Settings & Picons — SAT Ful-Trs 220x132 SNP",
+      "url": "https://gioppygio.it/ful-trs-1.html",
+      "kind": "site-index",
+      "role": "satellite-snp-artwork-review",
+      "source_group": "gioppygio-snp",
+      "include_paths": [
+        "/picons/220x132/gioppygio-ful-trs-220x132-*.zip"
+      ],
+      "notes": "SNP/name-based SAT picon archives, 220x132 canonical Ful-Trs style; same art appears in Silver/Egami/Elegant-Nero/Grounge-Gold/Trs-Gold and 417x250. Homepage publicly lists 1.9E, 4.8E, 7E, 9E, 13E, 16E, 19.2E, 23.5E, 25.5E, 26E, 28.2E, 36E, 39E, 42E, 45E and western positions 0.8W, 4W, 5W, 7W, 8W, 30W, motor 34W-70E. The scan adapter watches HTML + HEAD metadata of one style only and does not download archives or automatically map service names to references. Source licensing unknown; require clearance before reuse. The manager may separately inspect relevant public ZIP member contents. Any archive and forum mirror carrying the same artwork are not separate reuse permissions."
+    },
+    {
+      "id": "linuxsat-e2-picons-forum",
+      "name": "LinuxSat Support — Enigma2 Picons forum",
+      "kind": "rss-forum",
+      "role": "forum-updates-discovery-only",
+      "source_group": "linuxsat-community",
+      "url": "https://www.linuxsat-support.com/thread-list-rss-feed/19/",
+      "board_url": "https://www.linuxsat-support.com/board/19-enigma2-picons/",
+      "include_paths": [
+        "/thread/"
+      ],
+      "notes": "RSS records public topic changes, not post bodies, attachments, DVB identity or rights. Review public relevant SAT posts and obtain new needed public attachments of any contributor in the same scheduled manager native Cloud Browser as guest. Do not retry GitHub Actions for attachments. Work from the last complete content checkpoint, record exact post/attachment IDs and SHA-256, live DVB proof and rights separately. Keep relevant 9E/5W Italian DTT SAT relay signals, ignore IPTV and purely terrestrial topics. GioppyGio forum and direct archives are one origin. See source-watch-state.json#source_expansion_20261205. Older Azzurra-only acquisition decisions are superseded. Use the common Scan Engine request policy for RSS and issue/record each guest browser request via its content interface. Record only public verified receipts, not an assumed complete browser scan.",
+      "initial_interval_seconds": 2.5,
+      "server_min_interval_seconds": 0
+    }
+  ],
+  "historical_exclusions": [
+    {
+      "repo": "openatv-picons/enigma2-plugin-picons-openatv-black19E",
+      "reason": "Last picon commit February 2015; historical, NOT a current OpenATV picon update source."
+    },
+    {
+      "repo": "dreamboxone/online-picons",
+      "reason": "An installer/downloader plugin, not independently validated original artwork; avoid duplicated source."
+    }
+  ],
+  "supplemental_sources": [
+    {
+      "id": "satbeams",
+      "name": "Satbeams",
+      "url": "https://satbeams.com/",
+      "kind": "editorial-content",
+      "role": "technical",
+      "cadence": "each-cycle",
+      "priority": "high",
+      "incremental": "Dated /news transponder rows by date, orbit, transponder and SID. Confirm the full DVB tuple with a primary source."
+    },
+    {
+      "id": "satinform",
+      "name": "SatInform",
+      "url": "https://satinform.com/",
+      "kind": "editorial-content",
+      "role": "technical",
+      "cadence": "each-cycle",
+      "priority": "supplemental",
+      "incremental": "Use /latest and its RSS as discovery. Read dated live frequency entries, archive stable links and check refresh lag."
+    },
+    {
+      "id": "sat-universe",
+      "name": "Sat-Universe",
+      "url": "https://www.sat-universe.com/",
+      "kind": "editorial-content",
+      "role": "community",
+      "cadence": "each-cycle",
+      "priority": "supplemental",
+      "incremental": "Watch Transponder News public replies by last verified post ID, not forum homepage dates."
+    },
+    {
+      "id": "satellites-uk",
+      "name": "Satellites.co.uk",
+      "url": "https://www.satellites.co.uk/forums/",
+      "kind": "editorial-content",
+      "role": "community",
+      "cadence": "each-cycle",
+      "priority": "supplemental",
+      "incremental": "Use Daily Transponder News and Updates, then full public posts by thread/post ID and date."
+    },
+    {
+      "id": "satelitnatv",
+      "name": "SatelitnáTV.sk",
+      "url": "https://www.satelitnatv.sk/",
+      "kind": "editorial-content",
+      "role": "regional-news",
+      "cadence": "each-cycle",
+      "priority": "supplemental",
+      "incremental": "Use feed and dated SAT articles; verify operator, frequency and reference separately."
+    },
+    {
+      "id": "broadband-tv-news",
+      "name": "Broadband TV News",
+      "url": "https://www.broadbandtvnews.com/",
+      "kind": "editorial-content",
+      "role": "news",
+      "cadence": "each-cycle",
+      "priority": "supplemental",
+      "incremental": "Use dated news permalinks and publication/modification dates. Deduplicate press releases."
+    },
+    {
+      "id": "advanced-television",
+      "name": "Advanced Television",
+      "url": "https://www.advanced-television.com/",
+      "kind": "editorial-content",
+      "role": "news",
+      "cadence": "each-cycle",
+      "priority": "supplemental",
+      "incremental": "Use feed and full dated article URLs, retain territory/operator and scheduled versus live."
+    },
+    {
+      "id": "newscaststudio",
+      "name": "NewscastStudio",
+      "url": "https://www.newscaststudio.com/",
+      "kind": "editorial-content",
+      "role": "news",
+      "cadence": "each-cycle",
+      "priority": "supplemental",
+      "incremental": "Use Branding articles, stable article URLs and explicit affected stations."
+    },
+    {
+      "id": "brandemia",
+      "name": "Brandemia",
+      "url": "https://brandemia.org/",
+      "kind": "editorial-content",
+      "role": "news",
+      "cadence": "each-cycle",
+      "priority": "supplemental",
+      "incremental": "Use actual editorial Noticias y Actualidad, not the training homepage. Filter TV branding and follow official press kit."
+    },
+    {
+      "id": "logopedia",
+      "name": "Logopedia",
+      "url": "https://logos.fandom.com/wiki/Logopedia",
+      "kind": "editorial-content",
+      "role": "artwork-lookup",
+      "cadence": "targeted",
+      "priority": "targeted",
+      "incremental": "Current channel page, exact artwork revision, provenance only."
+    },
+    {
+      "id": "lyngsat-logo",
+      "name": "LyngSat Logo",
+      "url": "https://www.lyngsat.com/logo/",
+      "kind": "editorial-content",
+      "role": "artwork-lookup",
+      "cadence": "targeted",
+      "priority": "targeted",
+      "incremental": "Country/station record, date and actual file magic; adjacent LyngSat technical evidence is the same publisher."
+    },
+    {
+      "id": "wikimedia-commons",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/",
+      "kind": "editorial-content",
+      "role": "artwork-lookup",
+      "cadence": "targeted",
+      "priority": "targeted",
+      "incremental": "Exact file history and original bytes, authorship, template, trademark and source restrictions for the actual mark."
+    },
+    {
+      "id": "seeklogo",
+      "name": "Seeklogo",
+      "url": "https://seeklogo.com/",
+      "kind": "editorial-content",
+      "role": "artwork-lookup",
+      "cadence": "targeted",
+      "priority": "targeted",
+      "incremental": "Exact channel file page and actual vector/PNG bytes, evaluate provenance and terms before reuse."
+    },
+    {
+      "id": "brands-of-the-world",
+      "name": "Brands of the World",
+      "url": "https://www.brandsoftheworld.com/",
+      "kind": "editorial-content",
+      "role": "artwork-lookup",
+      "cadence": "targeted",
+      "priority": "targeted",
+      "incremental": "Exact channel file identity; confirm EPS/AI provenance, date and distribution rights without running external files."
+    },
+    {
+      "id": "vhannibal",
+      "name": "vhannibal",
+      "kind": "editorial-content",
+      "cadence": "each-cycle",
+      "role": "technical",
+      "url": "https://www.vhannibal.net/",
+      "incremental": "Stable public navigation, conditional request; actual DVB content evidence separate. Previously probed by the same CI job."
+    },
+    {
+      "id": "kingofsat-hotbird",
+      "name": "kingofsat-hotbird",
+      "kind": "editorial-content",
+      "cadence": "each-cycle",
+      "role": "technical",
+      "url": "https://en.kingofsat.net/pos-13.0E",
+      "incremental": "Stable public navigation, conditional request; actual DVB content evidence separate. Previously probed by the same CI job."
+    },
+    {
+      "id": "lyngsat-hotbird",
+      "name": "lyngsat-hotbird",
+      "kind": "editorial-content",
+      "cadence": "each-cycle",
+      "role": "technical",
+      "url": "https://www.lyngsat.com/Hotbird-13F-13G.html",
+      "incremental": "Stable public navigation, conditional request; actual DVB content evidence separate. Previously probed by the same CI job."
+    }
+  ],
+  "scan_engine": {
+    "default_interval_seconds": 0.15,
+    "max_inline_gap_seconds": 3,
+    "slow_response_seconds": 3,
+    "backoff_seconds": 60,
+    "retries_per_cycle": 1,
+    "editorial_discovery": true
+  }
+}

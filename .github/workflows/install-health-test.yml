@@ -1,0 +1,76 @@
+name: PiconHub installation test release
+on:
+  push:
+    branches: [fix/receiver-repairs-20261031]
+    paths: [plugin/**, .github/workflows/install-health-test.yml]
+  workflow_dispatch:
+    inputs:
+      warder_software_approval:
+        description: Owner approval of exact base, head and installed software SHA-256
+        required: false
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: piconhub-install-health-test
+  cancel-in-progress: true
+jobs:
+  test-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: plugin/src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            plugin
+            picons/DAB
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+      - run: python -m pip install --quiet Pillow==11.3.0
+      - run: python -m unittest discover -s plugin/tests -q
+      - name: Verify the owner-approved installed software scope
+        if: github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != ''
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          policy="$RUNNER_TEMP/warder-ipk-policy"
+          mkdir -p "$policy"
+          git show "$GITHUB_SHA:plugin/tools/warder_ipk_policy.py" > "$policy/warder_ipk_policy.py"
+          python3 "$policy/warder_ipk_policy.py" --product PiconHub
+          printf 'PYTHONPATH=%s\n' "$policy${PYTHONPATH:+:$PYTHONPATH}" >> "$GITHUB_ENV"
+      - name: Build and inspect isolated RC package
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        run: |
+          set -euo pipefail
+          python plugin/tools/prepare_install_test.py
+          python plugin/tools/build_ipk.py --output plugin/build --revision "$GITHUB_SHA"
+          cp plugin/build/enigma2-plugin-extensions-piconhub_0.1.35_all.ipk /tmp/first.ipk
+          python plugin/tools/build_ipk.py --output plugin/build --revision "$GITHUB_SHA"
+          cmp /tmp/first.ipk plugin/build/enigma2-plugin-extensions-piconhub_0.1.35_all.ipk
+          python plugin/tools/verify_install_test.py
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        with:
+          name: PiconHub-0.1.35
+          path: plugin/build/*
+          retention-days: 30
+      - name: Publish only the test IPK and checksum
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          PACKAGE=plugin/build/enigma2-plugin-extensions-piconhub_0.1.35_all.ipk
+          TAG=v0.1.35
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            mkdir -p /tmp/immutable
+            gh release download "$TAG" --pattern "$(basename "$PACKAGE")" --dir /tmp/immutable
+            cmp "$PACKAGE" "/tmp/immutable/$(basename "$PACKAGE")"
+          else
+            gh release create "$TAG" "$PACKAGE" "$PACKAGE.sha256" --target "$GITHUB_SHA" --prerelease --latest=false --title "PiconHub 0.1.35" --notes-file plugin/update/RELEASE-NOTES.md
+          fi
